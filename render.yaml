@@ -1,0 +1,33 @@
+# Render 一键部署设定（需要付费 Web Service + 持久磁盘，资料才不会在重启时消失）
+services:
+  - type: web
+    name: jodie-jolie-membership
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    numInstances: 1          # 必须保持 1：实时同步和数据库都在这一个实例里
+    disk:
+      name: jj-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PUBLIC_URL
+        sync: false          # 例如 https://member.你的域名.com
+      - key: OWNER_USERNAME
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: WA_PROVIDER
+        value: cloud
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_NUMBER_ID
+        sync: false
+      - key: WA_TEMPLATE_NEW_MEMBER
+        value: jj_new_member
+      - key: WA_TEMPLATE_VOUCHER
+        value: jj_voucher
+      - key: WA_TEMPLATE_OTP
+        value: jj_otp
+      - key: WA_LANG
+        value: zh_CN

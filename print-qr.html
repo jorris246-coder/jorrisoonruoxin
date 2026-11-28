@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jodie &amp; Jolie · 柜台二维码</title>
+<link rel="stylesheet" href="/css/app.css">
+<style>
+ body{background:#eee}
+ .bar{padding:12px 20px;background:#fff;display:flex;gap:12px;align-items:center}
+ .sheet{width:148mm;height:210mm;margin:16px auto;background:#fff;padding:14mm 12mm;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.15);page-break-after:always;border:1px solid #ddd}
+ .sheet .brand{font-size:44px;margin-top:4mm}
+ .sheet h1{font-size:30px;margin:6mm 0 2mm;color:#2f1d25}
+ .sheet .qr{width:96mm;height:96mm;margin:4mm 0}
+ .sheet .big{font-size:22px;font-weight:700;color:#7a2c43}
+ .sheet .how{margin-top:5mm;font-size:17px;line-height:1.8;color:#2f1d25}
+ .sheet .place{margin-top:auto;font-size:14px;color:#8a6f78}
+ .sheet .url{font-size:11px;color:#aaa;margin-top:2mm;word-break:break-all}
+ @page{size:A5;margin:0}
+ @media print{body{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none;border:0;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="bar"><b>柜台二维码（A5 纵向）</b><button class="btn" onclick="print()">🖨 打印</button><span class="mute small">每个柜台一张，二维码是固定的，印出后可长期使用。请先确认网址是正式域名再打印。</span></div>
+<div id="sheets"></div>
+<script src="/js/common.js"></script>
+<script>
+(async () => {
+  const want = new URLSearchParams(location.search).get('counter');
+  try {
+    const r = await api('/api/counters');
+    const list = r.counters.filter((c) => !want || String(c.id) === want);
+    document.getElementById('sheets').innerHTML = list.map((c) => `<div class="sheet"><div class="brand">Jodie &amp; Jolie</div><h1>扫码签到 · 积分换券</h1>
+      <img class="qr" alt="二维码" src="/api/qr?text=${encodeURIComponent(c.qr_url)}"><div class="big">用手机扫一扫，输入手机号码</div>
+      <div class="how">每消费 RM1 鞋款实付金额积 1 分<br>满 300 分即可兑换电子优惠券<br>不用下载 App</div>
+      <div class="place">${esc(c.store)} · ${esc(c.name)}</div><div class="url">${esc(c.qr_url)}</div></div>`).join('') || '<p style="text-align:center;padding:40px">没有柜台</p>';
+  } catch (e) { document.getElementById('sheets').innerHTML = '<p style="text-align:center;padding:40px">请先 <a href="/admin">登录老板后台</a> 后再打开此页。</p>'; }
+})();
+</script>
+</body>
+</html>

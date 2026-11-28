@@ -1,0 +1,6 @@
+PASS  柜台二维码（打印页同一张图）用独立解码器读回：网址正确 — http://localhost:3204/c/GqngwqESRhoAlEca
+PASS  电子券二维码读回：包含券号 — http://localhost:3204/v/JJ-BBXL-MHWQ-WAJD
+PASS  柜台页面用摄像头扫券成功（解码方式：内置 jsQR） — JJ-BBXL-MHWQ-WAJD
+PASS  券网址 /v/券号 显示状态页（不暴露会员资料）
+
+4/4 passed

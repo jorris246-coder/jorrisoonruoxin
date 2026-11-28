@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jodie &amp; Jolie · 老板后台</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="login" class="hidden" style="position:fixed;inset:0;background:var(--cream);z-index:150;overflow:auto">
+  <form class="login-box card stack" id="lf">
+    <div class="center"><div class="brand" style="font-size:32px">Jodie &amp; Jolie</div><div class="mute">老板后台登录</div></div>
+    <div><label for="lu" style="margin-top:0">账号</label><input id="lu" autocomplete="username" autocapitalize="none" required></div>
+    <div><label for="lp">密码</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <div id="lerr" class="alert bad hidden"></div>
+    <button class="btn big">登录</button>
+  </form>
+</div>
+<div id="app" class="hidden">
+  <div class="a-top">
+    <div class="brand" style="font-size:24px">Jodie &amp; Jolie</div>
+    <input id="gs" placeholder="搜索：会员电话 / IRS 收据号码 / 券号" style="max-width:360px;flex:1;min-width:200px">
+    <div class="grow"></div>
+    <button class="btn big-cta" id="newc">🎁 发优惠券给会员</button>
+    <a class="btn ghost sm" href="/counter">员工柜台</a>
+    <button class="btn ghost sm" id="logout">退出</button>
+  </div>
+  <div id="sres" class="a-body hidden" style="padding-bottom:0"></div>
+  <nav class="a-nav" id="nav"></nav>
+  <div class="a-body" id="view"></div>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

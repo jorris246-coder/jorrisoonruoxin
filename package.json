@@ -1,0 +1,16 @@
+{
+  "name": "jodie-jolie-membership",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jodie & Jolie 会员积分与电子优惠券系统",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/api.test.js"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  }
+}
