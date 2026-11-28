@@ -16,6 +16,7 @@
     <div id="lerr" class="alert bad hidden"></div>
     <button class="btn big">登录</button>
     <div class="mute small center" id="lnote"></div>
+    <div class="center" data-langsw></div>
   </form>
 </div>
 <div id="app" class="hidden">
@@ -27,6 +28,7 @@
     <button class="btn ghost sm" id="manual">代顾客输入号码</button>
     <a class="btn ghost sm hidden" id="toadmin" href="/admin">老板后台</a>
     <span class="small mute" id="who"></span>
+    <span data-langsw></span>
     <button class="btn ghost sm" id="logout">退出</button>
   </div>
   <div id="offline" class="alert warn center hidden" style="border-radius:0">与服务器的连线中断，正在重新连线…已填写的内容不会丢失。</div>
@@ -44,6 +46,7 @@
     </section>
   </div>
 </div>
+<script src="/js/i18n.js"></script>
 <script src="/js/common.js"></script>
 <script src="/js/counter.js"></script>
 </body>
